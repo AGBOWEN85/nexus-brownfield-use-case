@@ -1,5 +1,6 @@
 import { expressjwt as jwt } from 'express-jwt';
 import * as express from 'express';
+import { getJwtSecret } from './jwt-secret';
 
 const getTokenFromHeaders = (req: express.Request): string | null => {
   if (
@@ -11,14 +12,17 @@ const getTokenFromHeaders = (req: express.Request): string | null => {
   return null;
 };
 
+// Evaluated at module load so the server refuses to start without JWT_SECRET.
+const secret = getJwtSecret();
+
 const auth = {
   required: jwt({
-    secret: process.env.JWT_SECRET || 'superSecret',
+    secret,
     getToken: getTokenFromHeaders,
     algorithms: ['HS256'],
   }),
   optional: jwt({
-    secret: process.env.JWT_SECRET || 'superSecret',
+    secret,
     credentialsRequired: false,
     getToken: getTokenFromHeaders,
     algorithms: ['HS256'],
