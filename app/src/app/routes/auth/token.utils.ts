@@ -1,7 +1,8 @@
 import * as jwt from 'jsonwebtoken';
+import { getJwtSecret } from './jwt-secret';
 
 const generateToken = (id: number): string =>
-  jwt.sign({ user: { id } }, process.env.JWT_SECRET || 'superSecret', {
+  jwt.sign({ user: { id } }, getJwtSecret(), {
     expiresIn: '60d',
   });
 
